@@ -1,4 +1,4 @@
-<!doctype html>
+]<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Escudo do Mestre</title>
 <meta name="claude:search" content="Escudo digital de mestre para Tormenta 20, com visual de grimório medieval. Reúne painel de sessão, regras próprias, combate, dados, personagens, NPCs, temas e papel de parede.">
@@ -228,7 +228,7 @@ mostrar('☁ Salvo na nuvem')}catch(e){mostrar('⚠ Não salvo na nuvem: '+e.mes
 const agendar=()=>{clearTimeout(timer);if(auth&&!conflito)timer=setTimeout(sync,2000)};
 Object.assign(A,{
 login(){const email=$('#em').value.trim(),password=$('#pw').value;(async()=>{try{auth=await api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email,password})});gravar(AK,auth);conflito=null;render();await sync()}catch(e){toast('Não foi possível entrar: '+e.message)}})();return STOP},
-logout(){auth=null;conflito=null;gravar(AK,null);mostrar('')},
+logout(){copias=[];auth=null;conflito=null;gravar(AK,null);mostrar('')},
 local(){(async()=>{try{await enviar();conflito=null;mostrar('☁ Salvo na nuvem')}catch(e){toast('Nuvem: '+e.message)}render()})();return STOP},
 nuvem(){const c=conflito;conflito=null;aplicar(c);mostrar('☁ Salvo na nuvem');return STOP}});
 const k1=V['Configurações'];V['Configurações']=()=>k1()+box('Nuvem (Supabase)',!auth?`<div class="row"><input id="em" class="g" type="email" placeholder="E-mail" aria-label="E-mail"><input id="pw" class="g" type="password" placeholder="Senha" aria-label="Senha">${btn('login','Entrar','','p')}</div>`:`<p>Conectado como ${esc(auth.user.email)}. ${esc(estado)}</p>${conflito?`<p>Qual versão manter? A outra será substituída.</p><div class="row">${btn('local','Manter os deste aparelho','','p')}${btn('nuvem','Usar os da nuvem')}</div>`:''}<div class="row">${btn('logout','Sair')}</div>`,'wide');
@@ -243,6 +243,18 @@ A.theme=k=>setTheme(k);
 A.restore=()=>{setTheme('Taverna medieval');Object.assign(S,{dk:.55,bl:0,a:.95,tx:.3,dense:'normal'})};
 const look0=look;look=()=>{look0();document.body.dataset.th=S.theme};
 const pz=V['Personalização'];V['Personalização']=()=>box('Temas',`<div class="row">${Object.keys(TH).map(k=>btn('theme',k,k,k===S.theme?'p':'')).join('')}</div><div class="row">${btn('restore','Restaurar tema padrão')}</div><small>Trocar de tema substitui o fundo atual.</small>`,'wide')+pz();
+
+let copias=[],armado=0;
+const guardar=()=>api('/rest/v1/escudo_backup',{method:'POST',body:JSON.stringify({user_id:auth.user.id,dados:S})});
+const listar=async()=>{copias=await api('/rest/v1/escudo_backup?select=id,criado_em&order=id.desc&limit=30');render()};
+const nuvemFaz=async f=>{try{await f()}catch(e){toast('Backup na nuvem: '+e.message)}};
+const exportar0=A.export;
+Object.assign(A,{
+async export(){await exportar0();if(auth)nuvemFaz(async()=>{await guardar();await listar()})},
+bkp(){nuvemFaz(async()=>{await guardar();await listar();toast('Backup salvo no banco.')});return STOP},
+ver(){nuvemFaz(async()=>{await listar();if(!copias.length)toast('Nenhum backup no banco ainda.')});return STOP},
+voltar(id){if(armado!==id){armado=id;toast('Isto substitui os dados atuais. Clique de novo para confirmar.');return STOP}armado=0;nuvemFaz(async()=>{const[r]=await api('/rest/v1/escudo_backup?select=dados&id=eq.'+encodeURIComponent(id));await guardar();S={...DEF,...r.dados};save();await listar();toast('Backup restaurado.')});return STOP}});
+const k2=V['Configurações'];V['Configurações']=()=>k2()+(auth?box('Backups no banco',`<div class="row">${btn('bkp','Criar backup agora','','p')}${btn('ver','Mostrar backups')}</div>`+copias.map(c=>`<div class="row"><span class="g">${esc(new Date(c.criado_em).toLocaleString('pt-BR'))}</span>${btn('voltar','Restaurar',c.id)}</div>`).join(''),'wide'):'');
 
 render();
 </script></body></html>
