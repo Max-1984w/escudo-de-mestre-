@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Escudo do Mestre</title>
+<meta name="claude:search" content="Escudo digital de mestre para Tormenta 20, com visual de grimório medieval. Reúne painel de sessão, regras próprias, combate, dados, personagens, NPCs, temas e papel de parede.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Alegreya+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#e8e4da;--dim:#9b978e;--red:#8c151c;--hot:#d0454b;--a:.9;--pn:rgba(23,25,27,var(--a));--ln:#3a3c3f;--dk:.55;--bl:0px;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}body{margin:0;background:#08090a;color:var(--ink);font:15px/1.45 'IBM Plex Sans',system-ui,sans-serif}
+#bg,#sh{position:fixed;inset:-30px;z-index:-2;background-size:cover;background-position:center;filter:blur(var(--bl))}#sh{z-index:-1;filter:none;background:rgba(0,0,0,var(--dk))}
+h1,h2,summary{font-family:'Saira Stencil One',Impact,sans-serif;font-weight:400;letter-spacing:.03em}
+header{position:sticky;top:env(safe-area-inset-top,0);z-index:5;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:8px 14px;background:#0c0d0e;border-bottom:3px solid var(--red)}
+header h1{font-size:20px;margin:0 auto 0 0}header span{font-family:'Special Elite',monospace}
+#app{display:flex;align-items:flex-start}nav{width:160px;flex:none;padding:12px 0 12px 8px;position:sticky;top:60px}
+nav button{display:block;width:100%;text-align:left;margin-bottom:3px}nav .on{background:var(--ink);color:#111;border-color:var(--ink)}
+main{flex:1;min-width:0;padding:12px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));align-items:start}
+details,.card{background:var(--pn);border:1px solid var(--ln);padding:10px 12px;min-width:0}details{border-top:3px solid var(--red)}summary{cursor:pointer;font-size:17px}
+.wide{grid-column:1/-1}
+input,select,textarea,button{font:inherit;color:var(--ink);background:#101113;border:1px solid var(--ln);border-radius:2px;padding:6px 8px;max-width:100%}
+textarea{width:100%;min-height:80px;font-family:'Special Elite',monospace}button{cursor:pointer}button:hover{border-color:var(--hot)}:focus-visible{outline:2px solid var(--hot)}
+.p{background:var(--red);border-color:var(--red);color:#fff}label{display:block;color:var(--dim);font-size:13px;margin-top:8px}label input,label select{display:block;width:100%;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.row>.g{flex:1;min-width:90px}.n{width:72px}
+.card{margin-top:8px}.turn{border-color:var(--hot);box-shadow:inset 5px 0 var(--hot)}
+.bar{height:8px;background:#000;margin-top:6px}.bar i{display:block;height:100%;background:var(--hot);transition:width .25s}
+.big{font:40px 'Special Elite',monospace;margin:6px 0}small{color:var(--dim)}pre{white-space:pre-wrap;font-family:inherit}
+#side{position:fixed;right:0;top:0;bottom:0;width:min(440px,100%);background:#131416;border-left:3px solid var(--red);padding:calc(16px + env(safe-area-inset-top,0px)) 16px;overflow:auto;z-index:9}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#111;padding:8px 14px;z-index:10}
+.hide .secret{filter:blur(7px)}[hidden]{display:none!important}
+@media(max-width:700px){#app{display:block}nav{position:static;width:auto;display:flex;overflow-x:auto;gap:4px;padding:8px}nav button{width:auto;white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+:root{--red:#8f151b;--hot:#b51e27;--ink:#e5e0d5;--ln:#353535;--pn:rgba(23,23,23,var(--a));--gap:12px}
+body{background:#090909}body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:20;opacity:var(--tx,.3);background:repeating-linear-gradient(0deg,transparent 0 2px,#0008 2px 3px)}
+header{background:#090909;border-bottom:1px solid var(--hot)}nav{width:176px;border-right:1px solid var(--ln);padding-right:8px;font-family:'Special Elite',monospace;top:64px}
+nav button{background:none;border:0;border-left:3px solid transparent}nav .on{background:#171717;color:var(--ink);border-color:var(--hot)}
+details{border-top:1px solid var(--ln);border-radius:0;padding:var(--gap)}summary{border-bottom:1px solid var(--ln);padding-bottom:6px}
+details[data-tag] summary::after{content:attr(x);float:right}summary small{float:right;font:11px 'Special Elite',monospace;color:var(--hot)}
+main{gap:var(--gap);padding:var(--gap)}main[data-t=Painel]{grid-template-columns:repeat(12,minmax(0,1fr))}main>*{grid-column:span 12}
+@media(min-width:1000px){main[data-t=Painel]>*{grid-column:span 4}main[data-t=Painel]>[data-box=Personagens],main[data-t=Painel]>[data-box=Iniciativa]{grid-column:span 8}}
+.compact{--gap:6px;font-size:13px}.compact input,.compact button,.compact select{padding:3px 6px}
+.cards{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr))}
+.die{display:inline-block;min-width:38px;text-align:center;border:1px solid var(--ln);padding:4px;margin:2px;font-family:'Special Elite',monospace}.die.max{background:var(--hot);color:#fff}.die.one{border-color:var(--hot);color:var(--hot)}
+.ck{display:flex;gap:6px;align-items:center}.ck input{display:inline;width:auto}
+.sw{position:relative;margin-top:6px}.hide .secret{filter:none}.hide .secret textarea{visibility:hidden}.hide .secret::after{content:"[ CONTEÚDO CONFIDENCIAL ]";position:absolute;inset:0;display:grid;place-content:center;background:repeating-linear-gradient(#000 0 14px,#171717 14px 20px);color:var(--hot);font-family:'Special Elite',monospace}
+#pv{height:160px;border:1px solid var(--ln);background-size:cover;background-position:center;margin-top:8px}
+@media(max-width:700px){nav{width:auto;border:0}}
+
+:root{--red:#762d32;--hot:#762d32;--ln:#927044;--ink:#e5d5b3;--dim:#c5a15a}
+body{--pg:229,213,179;--fg:#21170f;--sub:#5a4128;--fd:#f3e8cc;--wood:#21170f;--pn:rgba(var(--pg),var(--a));font-family:'Alegreya Sans',Georgia,serif;font-size:16px;background:#17120e}
+body[data-th="Biblioteca arcana"]{--pg:42,31,48;--fg:#eadcc0;--sub:#c5a15a;--fd:#1c1422;--wood:#1b1220}
+body[data-th="Castelo real"]{--wood:#3a1418}
+body[data-th="Floresta encantada"]{--pg:214,217,180;--wood:#17241a}
+body[data-th="Masmorra antiga"]{--pg:52,40,30;--fg:#e5d5b3;--sub:#c5a15a;--fd:#21170f;--wood:#17120e}
+body::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.7' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
+header{background:linear-gradient(#49301f,var(--wood));border-bottom:3px double #c5a15a;color:#e5d5b3}header h1,header svg{color:#c5a15a}
+nav{background:var(--wood);border:3px double #927044;padding:8px;margin:10px 0 0 8px;font-family:Cinzel,Georgia,serif;font-size:14px;top:72px}
+nav button{color:#e5d5b3;border:0;border-bottom:1px solid #92704455;border-radius:0}nav .on{background:#e5d5b3;color:#21170f;box-shadow:inset 4px 0 #762d32}
+details,#side{--ink:var(--fg);--dim:var(--sub);color:var(--fg);background:var(--pn);border:1px solid #c5a15a;outline:3px solid var(--wood);box-shadow:inset 0 0 0 4px #92704455,inset 0 0 36px #49301f55;margin:3px}
+#side{background:rgb(var(--pg));margin:0}
+summary{font:700 17px Cinzel,Georgia,serif;text-align:center;border:0;padding:0 0 8px;background:linear-gradient(90deg,transparent,#927044,transparent) bottom/100% 1px no-repeat}summary::before{content:"❖ ";color:#927044}
+details input,details select,details textarea,details button,#side input,#side select,#side textarea,#side button{background:var(--fd);color:var(--fg);border-color:#927044}
+.card{background:#92704422;border-color:#927044}
+button.p,details button.p,#side button.p{background:#762d32;border-color:#c5a15a;color:#f3e8cc}
+.bar{background:#49301f66}.turn{border:2px solid var(--hot);box-shadow:inset 6px 0 var(--hot)}
+h1,h2,.big{font-family:Cinzel,Georgia,serif}textarea{font-family:'Alegreya Sans',Georgia,serif}
+.die{border-color:#927044}.die.max{background:#c5a15a;color:#21170f}
+.hide .secret::after{content:"✠ Selado pelo mestre ✠";background:#762d32;color:#f3e8cc;font-family:Cinzel,serif}
+@media(max-width:700px){nav{margin:0;top:auto}}
+</style></head><body>
+<div id="bg"></div><div id="sh"></div>
+<header><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4h22v10c0 7-5 11-11 13C9 25 4 21 4 14z"/><path d="M15 7v15M10 17h10"/></svg><h1>Escudo do Mestre</h1><small id="st"></small><span id="hs"></span><span id="ht"></span><button data-a="timer" id="hc" title="Iniciar ou pausar"></button><button data-a="quick">Rolar d20</button><button data-a="hide">Ocultar segredos</button><button data-a="full">Tela cheia</button></header>
+<div id="app"><nav></nav><main></main></div><aside id="side" hidden></aside><div id="toast" hidden></div>
+<script>
+const KEY='escudo-op-v1',$=s=>document.querySelector(s);
+const TABS=['Painel','Regras','Combate','Dados','Anotações','NPCs','Personalização','Configurações'];
+const CATS='Regras básicas,Atributos,Perícias,Testes,Combate,Defesa e esquiva,Dano,Condições,Rituais,Itens e equipamentos,Classes,Trilhas,Poderes,Criaturas e ameaças'.split(',');
+const NC=['Geral','NPCs','Pistas descobertas','Segredos','Jogadores','Planejamento'];
+const WP={'Padrão':'radial-gradient(circle at 75% 10%,#35090d,transparent 55%),repeating-linear-gradient(0deg,#0b0c0d 0 3px,#101113 3px 4px)','Ritual':'repeating-radial-gradient(circle at 50% 50%,#0a0506 0 60px,#3b0c11 61px 63px)','Arquivo':'repeating-linear-gradient(0deg,#4a4539 0 30px,#5d5747 30px 31px)','Névoa':'radial-gradient(circle at 20% 80%,#4b5054,transparent 50%),radial-gradient(circle at 80% 30%,#2b3134,#050607 70%)'};
+const DEF={camp:'',sess:'',date:'',obj:'',imp:'',agents:[],fights:[],rules:[],notes:[],npcs:[],hist:[],clues:'',names:'Helena,Caio,Marina,Otávio,Lívia,Bento,Iara,Renato\nAlmeida,Vasques,Moura,Siqueira,Prado,Nogueira,Falcão',turn:null,round:1,time:0,start:0,limit:0,wp:'Padrão',img:'',dk:.55,bl:0,a:.9,hide:false,closed:{}};
+let S={...DEF},tab='Painel',q='',cat='',ncat='',side='';
+try{S={...DEF,...JSON.parse(localStorage.getItem(KEY))}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Não foi possível salvar. Use uma imagem menor ou exporte um backup.')}};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const rnd=n=>1+crypto.getRandomValues(new Uint32Array(1))[0]%n;
+const pick=a=>a[rnd(a.length)-1];
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3500)}
+const btn=(a,t,id='',c='')=>`<button class="${c}" data-a="${a}" data-id="${esc(id)}">${t}</button>`;
+const box=(t,h,c='')=>`<details class="${c}" data-box="${t}" ${S.closed[t]?'':'open'}><summary>${t}</summary>${h}</details>`;
+const LB={'Agente':'Personagem','Defesa e esquiva':'Defesa','Itens e equipamentos':'Equipamentos','Criaturas e ameaças':'Criaturas'};
+const opts=(a,v)=>a.map(o=>`<option value="${esc(o)}" ${o===v?'selected':''}>${esc(LB[o]||o)}</option>`).join('');
+const fld=(k,l,t='text')=>`<label>${l}<input type="${t}" data-k="${k}" value="${esc(S[k])}"></label>`;
+const area=(k,l,c='')=>`<label>${l}<textarea class="${c}" data-k="${k}">${esc(S[k])}</textarea></label>`;
+const inp=(l,o,f,ph,c='g',t='text')=>`<input class="${c}" type="${t}" data-l="${l}" data-id="${esc(o.id)}" data-f="${f}" value="${esc(o[f])}" placeholder="${ph}" aria-label="${ph}">`;
+const txt=(l,o,f,ph,c='')=>(c?`<div class="sw ${o.sec===false?'':'secret'}">`:'<div>')+`<textarea class="${c}" data-l="${l}" data-id="${esc(o.id)}" data-f="${f}" placeholder="${ph}">${esc(o[f])}</textarea></div>`+(c?`<label class="ck"><input type="checkbox" data-l="${l}" data-id="${esc(o.id)}" data-f="sec" ${o.sec===false?'':'checked'}> Secreto</label>`:'');
+const sel=(l,o,f,a)=>`<select data-l="${l}" data-id="${esc(o.id)}" data-f="${f}">${opts(a,o[f])}</select>`;
+const del=(l,id)=>`<button data-a="del" data-l="${l}" data-id="${esc(id)}">Excluir</button>`;
+const order=()=>[...S.fights].sort((a,b)=>b.ini-a.ini);
+const num=id=>+$('#'+id).value||0;
+function roll(n,f,m,label){n=Math.min(Math.max(n,1),100);const r=Array.from({length:n},()=>rnd(f)),t=r.reduce((a,b)=>a+b,m);const s=`${label||''}${n}d${f}${m?(m>0?'+':'')+m:''} [${r.join(', ')}] = ${t}`;S.hist.unshift(s);S.hist.length=Math.min(S.hist.length,50);save();return{r,t,s}}
+const dice=()=>`<div class="row"><label class="n">Qtd.<input id="qt" type="number" value="1" min="1"></label><label class="n">Modif.<input id="md" type="number" value="0"></label></div><div class="row">${[4,6,8,10,12,20,100].map(f=>btn('roll','d'+f,f,f==20?'p':'')).join('')}</div><div class="big">${esc((S.hist[0]||'').split('= ').pop()||'0')}</div><small>${esc(S.hist[0]||'Nenhuma rolagem ainda.')}</small>`;
+const now=()=>S.time+(S.start?Date.now()-S.start:0);
+function clock(){let s=Math.floor(now()/1000);if(S.limit)s=Math.max(S.limit*60-s,0);return[s/3600,s/60%60,s%60].map(x=>String(Math.floor(x)).padStart(2,'0')).join(':')}
+function fighters(full){const o=order();return o.length?o.map(c=>`<div class="card ${c.id===S.turn?'turn':''}"><div class="row">${full?inp('fights',c,'name','Nome')+sel('fights',c,'type',['Agente','NPC','Ameaça']):`<b class="g">${esc(c.name)}</b>`}<small>Inic.</small>${inp('fights',c,'ini','Iniciativa','n','number')}</div><div class="row">${btn('hp','−1',c.id+':-1')}${btn('hp','−5',c.id+':-5')}<small>PV</small>${inp('fights',c,'hp','PV','n','number')}/${inp('fights',c,'max','PV máx.','n','number')}${btn('hp','+1',c.id+':1')}${btn('hp','+5',c.id+':5')}<small>Defesa</small>${inp('fights',c,'def','Defesa','n','number')}</div><div class="bar"><i style="width:${Math.max(0,Math.min(100,c.hp/c.max*100||0))}%"></i></div><div class="row">${inp('fights',c,'cond','Condições')}${full?del('fights',c.id):''}</div></div>`).join(''):'<p><small>Ninguém em combate. Adicione participantes na aba Combate.</small></p>'}
+const turns=()=>`<div class="row">${btn('turn','Turno anterior',-1)}${btn('turn','Próximo turno',1,'p')}<b>Rodada ${S.round}</b></div>`;
+function ruleList(){const l=S.rules.filter(r=>(!cat||(cat==='★'?r.fav:r.cat===cat))&&(r.title+' '+r.text).toLowerCase().includes(q.toLowerCase())).sort((a,b)=>!!b.fav-!!a.fav);return l.map(r=>`<div class="card row">${btn('fav',r.fav?'★':'☆',r.id)}<b class="g">${esc(r.title||'Sem título')}</b><small>${esc(r.cat)}</small>${btn('open','Consultar',r.id)}${btn('edit','Editar',r.id)}</div>`).join('')||'<p><small>Nenhuma regra aqui. Cadastre um resumo seu a partir do material que você possui.</small></p>'}
+function showSide(){const r=S.rules.find(x=>x.id===side.slice(1)),e=side[0]==='e';$('#side').hidden=!r;if(!r)return;$('#side').innerHTML=btn('close','Fechar')+(e?`<div class="row">${inp('rules',r,'title','Título')}${sel('rules',r,'cat',CATS)}</div>${txt('rules',r,'text','Texto da regra (suas palavras)')}${del('rules',r.id)}`:`<h2>${esc(r.title)}</h2><small>${esc(r.cat)}</small><pre>${esc(r.text)}</pre>`)}
+const V={
+Painel:()=>box('Sessão',fld('camp','Campanha')+fld('sess','Sessão atual')+fld('date','Data','date')+area('obj','Objetivos da sessão')+area('imp','Anotações importantes'))
++box('Personagens',S.agents.map(a=>`<div class="card"><div class="row">${inp('agents',a,'name','Personagem')}${inp('agents',a,'player','Jogador')}</div><div class="row">${inp('agents',a,'nex','Nível','n')}${inp('agents',a,'rank','Patente')}${del('agents',a.id)}</div></div>`).join('')+`<div class="row">${btn('add','Adicionar personagem','agents','p')}</div>`)
++box('Dados rápidos',dice())+box('Iniciativa',turns()+fighters()),
+Combate:()=>box('Combate',`<div class="row"><input id="nm" class="g" placeholder="Nome"><select id="tp">${opts(['Agente','NPC','Ameaça'])}</select><input id="pv" class="n" type="number" placeholder="PV"><input id="df" class="n" type="number" placeholder="Defesa"><input id="in" class="n" type="number" placeholder="Inic.">${btn('fight','Adicionar','','p')}</div>${turns()}${fighters(1)}`,'wide')
++box('Calculadora de dano',`<div class="row"><label class="n">Dados<input id="dq" type="number" value="1"></label><label class="n">Faces<input id="dd" type="number" value="6" min="2"></label><label class="n">Bônus<input id="db" type="number" value="0"></label><label class="n">Redução<input id="dr" type="number" value="0"></label><label class="n">Multipl.<input id="dm" type="number" value="1" step="0.5"></label></div><div class="row"><select id="al" class="g"><option value="">Só calcular</option>${order().map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select>${btn('dmg','Rolar dano','','p')}</div><p id="out"></p><small>Cálculo: (rolagem + bônus) × multiplicador − redução. Ajuste conforme a regra da sua mesa.</small>`,'wide'),
+Dados:()=>box('Rolador',dice())+box('Histórico',S.hist.map(h=>`<div>${esc(h)}</div>`).join('')+`<div class="row">${btn('clear','Limpar histórico')}</div>`)
++box('Cronômetro',`<div class="big" id="ck">${clock()}</div><div class="row">${btn('timer',S.start?'Pausar':'Iniciar','','p')}${btn('reset','Zerar')}</div>${fld('limit','Contagem regressiva em minutos (0 = cronômetro)','number')}`)
++box('Geradores',`<div class="row">${btn('name','Gerar nome')}${btn('clue','Gerar pista')}</div><p id="out" class="big" style="font-size:19px"></p>${area('names','Nomes (1ª linha) e sobrenomes (2ª), separados por vírgula')}${area('clues','Suas pistas, uma por linha (vazio usa combinações genéricas)','secret')}`),
+Regras:()=>box('Biblioteca de regras',`<div class="row"><input id="q" class="g" placeholder="Pesquisar regras" value="${esc(q)}"><select id="cat"><option value="">Todas</option>${opts(['★',...CATS],cat)}</select>${btn('rule','Nova regra','','p')}</div><div id="rl">${ruleList()}</div>`,'wide'),
+'Anotações':()=>box('Anotações do mestre',`<div class="row"><select id="nc"><option value="">Todas</option>${opts(NC,ncat)}</select>${btn('add','Nova anotação','notes','p')}</div>`+S.notes.filter(n=>!ncat||n.cat===ncat).map(n=>`<div class="card"><div class="row">${inp('notes',n,'title','Título')}${sel('notes',n,'cat',NC)}${del('notes',n.id)}</div>${txt('notes',n,'text','Escreva aqui','secret')}</div>`).join(''),'wide'),
+NPCs:()=>box('NPCs',btn('add','Novo NPC','npcs','p')+S.npcs.map(n=>`<div class="card"><div class="row">${inp('npcs',n,'name','Nome')}${inp('npcs',n,'role','Papel na história')}</div><div class="row">${inp('npcs',n,'hp','PV','n','number')}${inp('npcs',n,'def','Defesa','n','number')}${btn('send','Enviar ao combate',n.id)}${del('npcs',n.id)}</div>${txt('npcs',n,'text','Aparência, motivação, segredos','secret')}</div>`).join(''),'wide'),
+'Personalização':()=>box('Papel de parede',`<div class="row">${Object.keys(WP).map(k=>btn('wp',k,k)).join('')}</div><label>Enviar imagem<input type="file" id="img" accept="image/*"></label>${[['dk','Escurecimento',0,.9,.05],['bl','Desfoque',0,20,1],['a','Opacidade dos painéis',.4,1,.05]].map(([k,l,a,b,s])=>`<label>${l}<input type="range" data-k="${k}" min="${a}" max="${b}" step="${s}" value="${S[k]}"></label>`).join('')}<div class="row">${btn('wp','Voltar ao padrão','Padrão')}</div>`,'wide'),
+'Configurações':()=>box('Backup',`<p>Os dados ficam salvos neste navegador. Exporte um backup ao fim de cada sessão.</p><div class="row">${btn('export','Exportar backup','','p')}</div><label>Importar backup (substitui os dados atuais)<input type="file" id="imp" accept=".json"></label><div class="row">${btn('wipe','Apagar tudo')}</div>`,'wide')};
+function look(){const s=document.documentElement.style;s.setProperty('--dk',S.dk);s.setProperty('--bl',S.bl+'px');s.setProperty('--a',S.a);$('#bg').style.backgroundImage=S.img?`url("${S.img}")`:WP[S.wp]||WP['Padrão'];document.body.classList.toggle('hide',S.hide)}
+function head(){$('#hs').textContent=[S.camp,S.sess].filter(Boolean).join(' / ');const c=S.fights.find(x=>x.id===S.turn);$('#ht').textContent=c?'Vez de '+c.name:'';$('#hc').textContent=clock()}
+function render(){$('nav').innerHTML=TABS.map(t=>btn('tab',t,t,t===tab?'on':'')).join('');$('main').innerHTML=V[tab]();look();head();showSide()}
+let downloads=null;window.claude?.use?.('downloads').then(d=>downloads=d);
+const A={
+tab:id=>tab=id,
+add:l=>S[l].unshift({id:uid(),name:'',player:'',nex:'',rank:'',title:'',text:'',role:'',hp:'',def:'',cat:l==='notes'?ncat||'Geral':''}),
+rule(){const id=uid();S.rules.unshift({id,title:'',text:'',cat:CATS.includes(cat)?cat:CATS[0]});side='e'+id},
+open:id=>side='v'+id,edit:id=>side='e'+id,close:()=>side='',
+fav:id=>{const r=S.rules.find(x=>x.id===id);r.fav=!r.fav},
+fight(){const name=$('#nm').value.trim();if(!name)return toast('Digite o nome do participante.');S.fights.push({id:uid(),name,type:$('#tp').value,hp:num('pv'),max:num('pv'),def:num('df'),ini:num('in'),cond:''})},
+send:id=>{const n=S.npcs.find(x=>x.id===id);S.fights.push({id:uid(),name:n.name||'NPC',type:'NPC',hp:+n.hp||0,max:+n.hp||0,def:+n.def||0,ini:0,cond:''});toast('NPC adicionado ao combate.')},
+hp:id=>{const[i,d]=id.split(':'),c=S.fights.find(x=>x.id===i);c.hp=Math.max(0,+c.hp+ +d)},
+turn:d=>{const o=order();if(!o.length)return;let i=o.findIndex(c=>c.id===S.turn);if(i<0)i=0;else{i+=+d;if(i>=o.length){i=0;S.round++}if(i<0){if(S.round>1){S.round--;i=o.length-1}else i=0}}S.turn=o[i].id},
+roll:f=>roll(num('qt'),+f,num('md')),
+quick(){toast(roll(1,20,0).s)},
+dmg(){const x=roll(num('dq'),Math.max(num('dd'),2),num('db'),'Dano ');const t=Math.max(0,Math.floor(x.t*num('dm'))-num('dr')),c=S.fights.find(f=>f.id===$('#al').value);if(c)c.hp=Math.max(0,c.hp-t);const m=`${x.s}. Dano final: ${t}${c?' em '+c.name:''}`;render();$('#out').textContent=m;save();return STOP},
+clear:()=>S.hist=[],
+timer(){if(S.start){S.time=now();S.start=0}else S.start=Date.now()},
+reset(){S.time=0;S.start=0},
+name(){const[a,b='']=S.names.split('\n').map(l=>l.split(',').map(x=>x.trim()).filter(Boolean));$('#out').textContent=a?.length?pick(a)+' '+(b.length?pick(b):''):'Cadastre nomes abaixo.';return STOP},
+clue(){const l=S.clues.split('\n').filter(x=>x.trim());$('#out').textContent=l.length?pick(l):`${pick(['Uma fotografia rasgada','Um áudio corrompido','Um diário','Um recibo antigo','Um símbolo riscado'])} ${pick(['escondido sob o piso','no bolso da vítima','dentro de um armário trancado','entregue por um desconhecido'])}, ${pick(['com uma data impossível','citando um dos heróis','manchado de lodo escuro','apontando para outro endereço'])}.`;return STOP},
+hide:()=>S.hide=!S.hide,
+full(){(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>toast('Tela cheia bloqueada aqui. Tente a tecla F11.'));return STOP},
+wp:k=>{S.wp=k;S.img=''},
+async export(){const data=JSON.stringify(S),filename='escudo-backup.json';try{if(downloads)await downloads.save({filename,data});else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=filename;a.click()}}catch(e){toast('O backup não foi salvo.')}}
+};
+let armed;const STOP=Symbol();
+document.addEventListener('click',e=>{const s=e.target.closest('summary');if(s){const d=s.parentNode;setTimeout(()=>{S.closed[d.dataset.box]=!d.open;save()});return}
+const b=e.target.closest('[data-a]');if(!b)return;const{a,id,l}=b.dataset;
+if(a==='del'||a==='wipe'){if(armed!==b){armed=b;b.textContent='Clique de novo para confirmar';return}if(a==='wipe')S=structuredClone(DEF);else{S[l]=S[l].filter(x=>x.id!==id);if(l==='rules')side=''}}
+else if(a==='export'){A.export();return}else if(A[a](id)===STOP)return;
+save();render()});
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(t.type==='file')return;
+if(t.id==='q'){q=t.value;$('#rl').innerHTML=ruleList();return}
+if(d.k)S[d.k]=t.type==='checkbox'?t.checked:t.type==='range'||t.type==='number'?+t.value:t.value;else if(d.l){const o=S[d.l].find(x=>x.id===d.id);o[d.f]=t.type==='checkbox'?t.checked:t.type==='number'?+t.value:t.value}else return;
+save();look();head();if(d.f==='sec'||d.k?.startsWith('sec'))render()});
+document.addEventListener('change',e=>{const t=e.target,f=t.files?.[0];
+if(t.id==='cat'){cat=t.value;render()}else if(t.id==='nc'){ncat=t.value;render()}
+else if(t.id==='img'&&f){const i=new Image;i.onload=()=>{const k=Math.min(1,1600/i.width),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);pend={wp:S.wp,img:c.toDataURL('image/jpeg',.75)};preview()};i.onerror=()=>toast('Não consegui abrir essa imagem.');i.src=URL.createObjectURL(f)}
+else if(t.id==='imp'&&f)f.text().then(x=>{const d=JSON.parse(x);if(!['agents','fights','rules','notes','npcs','hist'].every(k=>Array.isArray(d[k])))throw 0;S={...DEF,...d};save();render();toast('Backup importado.')}).catch(()=>toast('Arquivo de backup inválido.'));
+else if(t.dataset.f&&['ini','hp','max','cat','name'].includes(t.dataset.f))setTimeout(()=>{const x=document.activeElement?.dataset||{},{id,f}=x;render();if(f)document.querySelector(`[data-id="${id}"][data-f="${f}"]`)?.focus()},150)});
+setInterval(()=>{const c=clock();$('#hc').textContent=c;$('#st').textContent=S.start?'● Sessão ativa':'○ Sessão pausada';if($('#ck'))$('#ck').textContent=c},500);
+Object.assign(DEF,{files:[],tx:.3,acc:'#b51e27',dense:'normal',quick:'1d20, 2d6+3, 1d100',secObj:false,secImp:false});S={...DEF,...S};
+TABS.splice(0,TABS.length,'Painel','Regras','Combate','Dados','Agentes','NPCs','Anotações','Arquivos','Personalização','Configurações');
+WP['Nenhum']='none';
+const bar=(n,v,m)=>`<small>${n} ${esc(v||0)}/${esc(m||0)}</small><div class="bar"><i style="width:${Math.max(0,Math.min(100,v/m*100||0))}%"></i></div>`;
+const bars=a=>bar('Vida',a.hp,a.hpmax)+bar('Sanidade',a.san,a.sanmax)+bar('PM',a.pe,a.pemax);
+const pair=(a,k,n)=>`<div class="row"><small>${n}</small>${btn('res','−',a.id+':'+k+':-1')}${inp('agents',a,k,n,'n','number')}/${inp('agents',a,k+'max',n+' máx.','n','number')}${btn('res','+',a.id+':'+k+':1')}</div>`;
+const agent=a=>`<div class="card"><div class="row">${inp('agents',a,'name','Personagem')}${inp('agents',a,'player','Jogador')}</div><div class="row">${inp('agents',a,'klass','Classe')}${inp('agents',a,'trail','Trilha')}</div><div class="row">${inp('agents',a,'nex','Nível','n')}${inp('agents',a,'rank','Patente')}${inp('agents',a,'def','Defesa','n','number')}</div>${pair(a,'hp','Vida')}${pair(a,'san','Sanidade')}${pair(a,'pe','PM')}${bars(a)}${txt('agents',a,'notes','Anotações particulares','s')}<div class="row">${btn('join','Enviar ao combate',a.id)}${del('agents',a.id)}</div></div>`;
+const faces=()=>{const m=(S.hist[0]||'').match(/(\d+)d(\d+)\S* \[([^\]]*)\]/);return m?m[3].split(', ').map(v=>`<span class="die ${+v===+m[2]?'max':+v===1?'one':''}">${esc(v)}</span>`).join(''):''};
+const quick=()=>`<div class="row">${S.quick.split(',').map(x=>x.trim()).filter(Boolean).map(x=>btn('qr',esc(x),x)).join('')}</div>`;
+const dice0=dice;const dice2=()=>dice0()+`<div>${faces()}</div>`+quick();
+const cbox=(k,l)=>`<label class="ck"><input type="checkbox" data-k="${k}" ${S[k]?'checked':''}> ${l}</label>`;
+const sarea=(k,flag,l)=>`<label>${l}</label><div class="sw ${S[flag]?'secret':''}"><textarea data-k="${k}" aria-label="${l}">${esc(S[k])}</textarea></div>${cbox(flag,'Secreto')}`;
+V.Painel=()=>box('Sessão',fld('camp','Campanha')+fld('sess','Sessão atual')+fld('date','Data','date')+sarea('obj','secObj','Objetivos'))
++box('Anotações importantes',sarea('imp','secImp','Lembretes'))+box('Dados rápidos',dice2())
++box('Personagens',`<div class="cards">${S.agents.map(a=>`<div class="card"><b>${esc(a.name||'Sem nome')}</b> <small>Nível ${esc(a.nex)} ${esc(a.klass)} · Def. ${esc(a.def)}</small>${bars(a)}</div>`).join('')||'<small>Nenhum personagem.</small>'}</div><div class="row">${btn('tab','Editar personagens','Agentes')}</div>`)
++box('Indicadores de combate',`<div class="big">Rodada ${S.round}</div><p>${S.fights.length} participantes, ${S.fights.filter(c=>c.hp<=0).length} com 0 PV</p>${btn('tab','Abrir combate','Combate')}`)
++box('Iniciativa',turns()+fighters())
++box('Regras rápidas',S.rules.filter(x=>x.fav).map(x=>btn('open',esc(x.title||'Sem título'),x.id)).join(' ')||'<small>Favorite regras para vê-las aqui.</small>');
+V.Agentes=()=>box('Personagens',btn('add','Adicionar personagem','agents','p')+`<div class="cards">${S.agents.map(agent).join('')}</div>`,'wide');
+V.Arquivos=()=>box('Arquivos e mapas',btn('add','Novo arquivo','files','p')+`<div class="cards">${S.files.map(f=>`<div class="card"><div class="row">${inp('files',f,'title','Título do caso')}</div>${txt('files',f,'text','Relatório, evidências, referências','s')}${del('files',f.id)}</div>`).join('')}</div>`,'wide');
+const d0=V.Dados;V.Dados=()=>d0()+box('Rolagens rápidas',faces()+quick()+fld('quick','Atalhos separados por vírgula (ex.: 1d20+5, 3d6)')+'<small>Após editar, troque de aba para atualizar os botões.</small>');
+const f0=fighters;fighters=full=>{let h=f0(full);if(full&&S.fights.length){h+='<h2>Registro de dano</h2>'+order().map(c=>`<div class="row"><b class="g">${esc(c.name)}</b><input class="n" type="number" min="0" id="x${esc(c.id)}" aria-label="Dano em ${esc(c.name)}">${btn('hurt','Aplicar dano',c.id)}<small>${esc((c.log||[]).join(', '))}</small></div>`).join('')}return h};
+const find=(l,id)=>S[l].find(x=>x.id===id);
+const hurt=(c,n)=>{c.hp=Math.max(0,c.hp-n);c.log=[...(c.log||[]),'R'+S.round+': −'+n].slice(-8)};
+Object.assign(A,{
+res:v=>{const[i,k,d]=v.split(':'),a=find('agents',i);a[k]=Math.max(0,(+a[k]||0)+ +d)},
+join:id=>{const a=find('agents',id);S.fights.push({id:uid(),name:a.name||'Agente',type:'Agente',hp:+a.hp||0,max:+a.hpmax||0,def:+a.def||0,ini:0,cond:''});toast('Agente adicionado ao combate.')},
+hurt:id=>{const n=+document.getElementById('x'+id).value;if(!(n>0))return toast('Digite o dano.');hurt(find('fights',id),n)},
+qr:x=>{const m=x.match(/^(\d*)d(\d+)\s*([+-]\s*\d+)?$/i);if(!m||+m[2]<2){toast('Use o formato 2d6+3.');return STOP}roll(+m[1]||1,+m[2],+(m[3]||'0').replace(/\s/g,''))},
+pre:k=>{pend={wp:k,img:''};preview();return STOP},
+apply:()=>{if(pend){Object.assign(S,pend);pend=null}},
+nobg:()=>{S.wp='Nenhum';S.img='';pend=null}});
+let pend=null;const css=p=>p.img?`url("${p.img}")`:WP[p.wp]||WP['Padrão'];
+function preview(){$('#pv').style.backgroundImage=css(pend||S)}
+const range=(k,l,a,b,st)=>`<label>${l}<input type="range" data-k="${k}" min="${a}" max="${b}" step="${st}" value="${S[k]}"></label>`;
+V['Personalização']=()=>box('Papel de parede',`<div class="row">${Object.keys(WP).filter(k=>k!=='Nenhum').map(k=>btn('pre',k,k)).join('')}</div><label>Enviar imagem<input type="file" id="img" accept="image/*"></label><div id="pv"></div><div class="row">${btn('apply','Aplicar fundo','','p')}${btn('nobg','Remover fundo')}</div>`)
++box('Ajustes visuais',range('dk','Escurecimento',0,.9,.05)+range('bl','Desfoque',0,20,1)+range('a','Opacidade dos painéis',.4,1,.05)+range('tx','Textura',0,1,.05)+`<label>Cor de destaque<input type="color" data-k="acc" value="${esc(S.acc)}"></label><label>Densidade<select data-k="dense">${opts(['normal','compacta'],S.dense)}</select></label>`);
+look=()=>{const s=document.documentElement.style;for(const[k,v]of Object.entries({'--dk':S.dk,'--bl':S.bl+'px','--a':S.a,'--tx':S.tx,'--hot':S.acc}))s.setProperty(k,v);$('#bg').style.backgroundImage=css(S);document.body.classList.toggle('hide',S.hide);document.body.classList.toggle('compact',S.dense==='compacta')};
+const TAG={};
+render=()=>{$('nav').innerHTML=TABS.map((t,i)=>btn('tab','<span aria-hidden="true">'+'🛡 📖 ⚔️ 🎲 🧙 🐉 🪶 🗺️ 🧪 ⚙️'.split(' ')[i]+'</span> '+(t==='Agentes'?'Personagens':t),t,t===tab?'on':'')).join('');$('main').dataset.t=tab;$('main').innerHTML=V[tab]();for(const[k,v]of Object.entries(TAG)){const e=document.querySelector(`[data-box="${k}"] summary`);if(e)e.insertAdjacentHTML('beforeend',`<small>[${v}]</small>`)}look();head();showSide();if(tab==='Personalização')preview()};
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,textarea,select'))return;const k=e.key.toLowerCase(),i='1234567890'.indexOf(k);if(i>=0)tab=TABS[i];else if(k==='r')A.quick();else if(k==='n')A.turn(1);else if(k==='b')A.turn(-1);else if(k==='h')A.hide();else if(k==='f'){A.full();return}else if(k==='escape')side='';else return;save();render()});
+const k0=V['Configurações'];V['Configurações']=()=>k0()+box('Atalhos de teclado','<p>R: rolar d20. N: próximo turno. B: turno anterior. H: ocultar segredos. F: tela cheia. 1 a 9 e 0: abas. Esc: fechar regra.</p>','wide');
+
+const SB='https://phcibdjhqoyxcxsntvpg.supabase.co',SBK='sb_publishable_lcKL8o0vF47mKugz6L9uNg_PTdKBVgJ';
+let auth=null,sure=false;
+async function api(path,opt={}){const r=await fetch(SB+path,{...opt,headers:{apikey:SBK,'Content-Type':'application/json',...(auth?{Authorization:'Bearer '+auth.access_token}:{}),...opt.headers}});const t=await r.text(),d=t?JSON.parse(t):null;if(!r.ok){if(r.status===401)auth=null;throw Error(d?.msg||d?.message||d?.error_description||'Erro '+r.status)}return d}
+const run=async f=>{try{await f()}catch(e){toast('Nuvem: '+e.message)}render()};
+Object.assign(A,{
+login(){const email=$('#em').value.trim(),password=$('#pw').value;run(async()=>{auth=await api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email,password})});toast('Conectado.')});return STOP},
+logout(){auth=null},
+push(){run(async()=>{await api('/rest/v1/escudo_estado?on_conflict=user_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates'},body:JSON.stringify({user_id:auth.user.id,dados:S,atualizado_em:new Date().toISOString()})});toast('Dados enviados para a nuvem.')});return STOP},
+pull(){if(!sure){sure=true;toast('Isto substitui os dados deste aparelho. Clique de novo para confirmar.');setTimeout(()=>sure=false,4000);return STOP}sure=false;run(async()=>{const d=await api('/rest/v1/escudo_estado?select=dados');if(!d.length)throw Error('não há dados salvos ainda.');S={...DEF,...d[0].dados};save();toast('Dados baixados.')});return STOP}});
+const k1=V['Configurações'];V['Configurações']=()=>k1()+box('Nuvem (Supabase)',auth?`<p>Conectado como ${esc(auth.user.email)}</p><div class="row">${btn('push','Enviar para a nuvem','','p')}${btn('pull','Baixar da nuvem')}${btn('logout','Sair')}</div>`:`<div class="row"><input id="em" class="g" type="email" placeholder="E-mail" aria-label="E-mail"><input id="pw" class="g" type="password" placeholder="Senha" aria-label="Senha">${btn('login','Entrar','','p')}</div>`,'wide');
+
+const TH={'Taverna medieval':'#762d32','Biblioteca arcana':'#a574c4','Castelo real':'#8e2630','Floresta encantada':'#3f6b3a','Masmorra antiga':'#c5a15a'};
+for(const k of ['Ritual','Arquivo','Névoa'])delete WP[k];
+const rune="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' fill='none' stroke='%23c5a15a' stroke-opacity='.18'%3E%3Ccircle cx='110' cy='110' r='80'/%3E%3Ccircle cx='110' cy='110' r='66'/%3E%3Cpath d='M110 30L179 150H41ZM110 190L41 70h138Z'/%3E%3C/svg%3E\")";
+Object.assign(WP,{'Padrão':'radial-gradient(circle at 50% 0,#49301f,#17120e 75%)','Taverna medieval':'radial-gradient(circle at 15% 90%,#a8571f88,transparent 45%),repeating-linear-gradient(90deg,#3a2517 0 90px,#21170f 90px 94px)','Biblioteca arcana':rune+',radial-gradient(circle,#3b2552,#130d1a 75%)','Castelo real':'repeating-linear-gradient(0deg,#0000 0 46px,#0007 46px 50px),repeating-linear-gradient(90deg,#4a3a34 0 100px,#2a201d 100px 104px)','Floresta encantada':'radial-gradient(circle at 70% 20%,#8fbf6a55,transparent 40%),linear-gradient(#24402a,#0d150e)','Masmorra antiga':'repeating-linear-gradient(45deg,#0000 0 60px,#0008 60px 64px),radial-gradient(circle at 50% 30%,#3a332b,#0e0b09 70%)','Mapa de exploração':rune+',linear-gradient(120deg,#b89b68,#6f5531)'});
+if(!S.theme){S.theme='Taverna medieval';S.acc=TH[S.theme];if(!S.img&&S.wp!=='Nenhum')S.wp=S.theme;save()}
+const setTheme=k=>{S.theme=k;S.acc=TH[k];S.wp=k;S.img='';pend=null};
+A.theme=k=>setTheme(k);
+A.restore=()=>{setTheme('Taverna medieval');Object.assign(S,{dk:.55,bl:0,a:.95,tx:.3,dense:'normal'})};
+const look0=look;look=()=>{look0();document.body.dataset.th=S.theme};
+const pz=V['Personalização'];V['Personalização']=()=>box('Temas',`<div class="row">${Object.keys(TH).map(k=>btn('theme',k,k,k===S.theme?'p':'')).join('')}</div><div class="row">${btn('restore','Restaurar tema padrão')}</div><small>Trocar de tema substitui o fundo atual.</small>`,'wide')+pz();
+
+render();
+</script></body></html>
