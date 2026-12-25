@@ -78,7 +78,7 @@ const WP={'Padrão':'radial-gradient(circle at 75% 10%,#35090d,transparent 55%),
 const DEF={camp:'',sess:'',date:'',obj:'',imp:'',agents:[],fights:[],rules:[],notes:[],npcs:[],hist:[],clues:'',names:'Helena,Caio,Marina,Otávio,Lívia,Bento,Iara,Renato\nAlmeida,Vasques,Moura,Siqueira,Prado,Nogueira,Falcão',turn:null,round:1,time:0,start:0,limit:0,wp:'Padrão',img:'',dk:.55,bl:0,a:.9,hide:false,closed:{}};
 let S={...DEF},tab='Painel',q='',cat='',ncat='',side='';
 try{S={...DEF,...JSON.parse(localStorage.getItem(KEY))}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Não foi possível salvar. Use uma imagem menor ou exporte um backup.')}};
+const save=()=>{queueMicrotask(()=>agendar());try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Não foi possível salvar. Use uma imagem menor ou exporte um backup.')}};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const rnd=n=>1+crypto.getRandomValues(new Uint32Array(1))[0]%n;
@@ -205,16 +205,34 @@ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.tar
 const k0=V['Configurações'];V['Configurações']=()=>k0()+box('Atalhos de teclado','<p>R: rolar d20. N: próximo turno. B: turno anterior. H: ocultar segredos. F: tela cheia. 1 a 9 e 0: abas. Esc: fechar regra.</p>','wide');
 
 const SB='https://phcibdjhqoyxcxsntvpg.supabase.co',SBK='sb_publishable_lcKL8o0vF47mKugz6L9uNg_PTdKBVgJ';
-let auth=null,sure=false;
-async function api(path,opt={}){const r=await fetch(SB+path,{...opt,headers:{apikey:SBK,'Content-Type':'application/json',...(auth?{Authorization:'Bearer '+auth.access_token}:{}),...opt.headers}});const t=await r.text(),d=t?JSON.parse(t):null;if(!r.ok){if(r.status===401)auth=null;throw Error(d?.msg||d?.message||d?.error_description||'Erro '+r.status)}return d}
-const run=async f=>{try{await f()}catch(e){toast('Nuvem: '+e.message)}render()};
+const AK='escudo-sb',MK='escudo-sync';
+const ler=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const gravar=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let auth=ler(AK),busy=false,conflito=null,estado='',timer;
+const hash=t=>{let h=0;for(let i=0;i<t.length;i++)h=(Math.imul(h,31)+t.charCodeAt(i))|0;return t.length+':'+h};
+async function api(path,opt={},retry=true){const r=await fetch(SB+path,{...opt,headers:{apikey:SBK,'Content-Type':'application/json',...(auth?{Authorization:'Bearer '+auth.access_token}:{}),...opt.headers}});
+if(r.status===401&&retry&&auth){const t=await fetch(SB+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:auth.refresh_token})});if(t.ok){auth=await t.json();gravar(AK,auth);return api(path,opt,false)}if(t.status<500){auth=null;gravar(AK,null)}}
+const t=await r.text(),d=t?JSON.parse(t):null;if(!r.ok)throw Error(d?.msg||d?.message||d?.error_description||'Erro '+r.status);return d}
+function mostrar(m){estado=m;let e=$('#cl');if(!e){e=document.createElement('small');e.id='cl';$('#st').after(e)}e.textContent=m}
+const marca=t=>gravar(MK,{u:auth.user.id,t,h:hash(JSON.stringify(S))});
+async function enviar(){const txt=JSON.stringify(S);const d=await api('/rest/v1/escudo_estado?on_conflict=user_id&select=atualizado_em',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=representation'},body:JSON.stringify({user_id:auth.user.id,dados:JSON.parse(txt),atualizado_em:new Date().toISOString()})});gravar(MK,{u:auth.user.id,t:d[0].atualizado_em,h:hash(txt)})}
+function aplicar(row){S={...DEF,...row.dados};try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Sem espaço para salvar neste aparelho.')}marca(row.atualizado_em);render()}
+async function sync(){if(!auth||busy||conflito)return;busy=true;try{
+const m=ler(MK),meu=m?.u===auth.user.id?m:null,mudou=()=>!meu||hash(JSON.stringify(S))!==meu.h;
+const r=await api('/rest/v1/escudo_estado?select=atualizado_em');
+if(!r.length){mostrar('Salvando...');await enviar()}
+else if(r[0].atualizado_em!==meu?.t){const[row]=await api('/rest/v1/escudo_estado?select=dados,atualizado_em');const vazio=!meu&&!S.camp&&!['agents','fights','rules','notes','npcs','files'].some(k=>S[k].length);
+if(vazio||!mudou())aplicar(row);else{conflito=row;mostrar('⚠ Escolha os dados em Configurações');toast('A nuvem e este aparelho têm dados diferentes. Abra Configurações.');if(tab==='Configurações')render();return}}
+else if(mudou()){mostrar('Salvando...');await enviar()}
+mostrar('☁ Salvo na nuvem')}catch(e){mostrar('⚠ Não salvo na nuvem: '+e.message)}finally{busy=false}}
+const agendar=()=>{clearTimeout(timer);if(auth&&!conflito)timer=setTimeout(sync,2000)};
 Object.assign(A,{
-login(){const email=$('#em').value.trim(),password=$('#pw').value;run(async()=>{auth=await api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email,password})});toast('Conectado.')});return STOP},
-logout(){auth=null},
-push(){run(async()=>{await api('/rest/v1/escudo_estado?on_conflict=user_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates'},body:JSON.stringify({user_id:auth.user.id,dados:S,atualizado_em:new Date().toISOString()})});toast('Dados enviados para a nuvem.')});return STOP},
-pull(){if(!sure){sure=true;toast('Isto substitui os dados deste aparelho. Clique de novo para confirmar.');setTimeout(()=>sure=false,4000);return STOP}sure=false;run(async()=>{const d=await api('/rest/v1/escudo_estado?select=dados');if(!d.length)throw Error('não há dados salvos ainda.');S={...DEF,...d[0].dados};save();toast('Dados baixados.')});return STOP}});
-const k1=V['Configurações'];V['Configurações']=()=>k1()+box('Nuvem (Supabase)',auth?`<p>Conectado como ${esc(auth.user.email)}</p><div class="row">${btn('push','Enviar para a nuvem','','p')}${btn('pull','Baixar da nuvem')}${btn('logout','Sair')}</div>`:`<div class="row"><input id="em" class="g" type="email" placeholder="E-mail" aria-label="E-mail"><input id="pw" class="g" type="password" placeholder="Senha" aria-label="Senha">${btn('login','Entrar','','p')}</div>`,'wide');
-
+login(){const email=$('#em').value.trim(),password=$('#pw').value;(async()=>{try{auth=await api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email,password})});gravar(AK,auth);conflito=null;render();await sync()}catch(e){toast('Não foi possível entrar: '+e.message)}})();return STOP},
+logout(){auth=null;conflito=null;gravar(AK,null);mostrar('')},
+local(){(async()=>{try{await enviar();conflito=null;mostrar('☁ Salvo na nuvem')}catch(e){toast('Nuvem: '+e.message)}render()})();return STOP},
+nuvem(){const c=conflito;conflito=null;aplicar(c);mostrar('☁ Salvo na nuvem');return STOP}});
+const k1=V['Configurações'];V['Configurações']=()=>k1()+box('Nuvem (Supabase)',!auth?`<div class="row"><input id="em" class="g" type="email" placeholder="E-mail" aria-label="E-mail"><input id="pw" class="g" type="password" placeholder="Senha" aria-label="Senha">${btn('login','Entrar','','p')}</div>`:`<p>Conectado como ${esc(auth.user.email)}. ${esc(estado)}</p>${conflito?`<p>Qual versão manter? A outra será substituída.</p><div class="row">${btn('local','Manter os deste aparelho','','p')}${btn('nuvem','Usar os da nuvem')}</div>`:''}<div class="row">${btn('logout','Sair')}</div>`,'wide');
+setTimeout(sync,500);setInterval(sync,30000);addEventListener('online',sync);
 const TH={'Taverna medieval':'#762d32','Biblioteca arcana':'#a574c4','Castelo real':'#8e2630','Floresta encantada':'#3f6b3a','Masmorra antiga':'#c5a15a'};
 for(const k of ['Ritual','Arquivo','Névoa'])delete WP[k];
 const rune="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' fill='none' stroke='%23c5a15a' stroke-opacity='.18'%3E%3Ccircle cx='110' cy='110' r='80'/%3E%3Ccircle cx='110' cy='110' r='66'/%3E%3Cpath d='M110 30L179 150H41ZM110 190L41 70h138Z'/%3E%3C/svg%3E\")";
